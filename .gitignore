@@ -1,0 +1,6 @@
+*.bak
+*.swp
+*~
+.DS_Store
+*.gcode
+*.3mf
