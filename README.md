@@ -49,7 +49,7 @@ Open `cad/arm.scad` in OpenSCAD to adjust segment count, taper radii, joint clea
 - [x] Parametric 15-segment OpenSCAD design
 - [x] Support-free 3D-printed mechanical prototype
 - [ ] Motorized tendon-drive base (servos / winches + PTFE routing)
-- [ ] Embedded controller firmware (ESP32 / microcontroller)
+- [ ] Embedded controller firmware (microcontroller)
 - [ ] Kinematics model and closed-loop / ROS 2 control integration
 
 ## License
