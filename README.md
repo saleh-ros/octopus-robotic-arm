@@ -5,7 +5,7 @@
 
 A parametric, 3D-printable **15-segment tendon-driven continuum robotic arm** inspired by an octopus tentacle, designed in OpenSCAD for **support-free FDM printing**.
 
-![3D Printed Prototype](docs/images/prototype.png)
+<p align="center"><img src="docs/images/prototype.jpeg" alt="3D Printed Prototype" width="420" /></p>
 
 ## Features
 
@@ -26,7 +26,7 @@ A parametric, 3D-printable **15-segment tendon-driven continuum robotic arm** in
     │   └── octopus_arm_plate.stl    # Ready-to-print plate (15 vertebrae + base + tip)
     ├── docs/
     │   └── images/
-    │       └── prototype.png        # 3D-printed prototype photo
+    │       └── prototype.jpeg        # 3D-printed prototype photo
     ├── LICENSE
     └── README.md
 
