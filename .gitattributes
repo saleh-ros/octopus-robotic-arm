@@ -1,6 +1,7 @@
 *.py linguist-detectable=true
 *.scad linguist-detectable=true
 *.rviz linguist-language=YAML linguist-detectable=true
-ros2/**/urdf/*.urdf linguist-generated=true
+ros2/src/octopus_arm_description/package.xml linguist-detectable=true
+ros2/src/octopus_arm_description/urdf/*.urdf linguist-generated=true
 stl/* linguist-detectable=false
 docs/* linguist-documentation=true
