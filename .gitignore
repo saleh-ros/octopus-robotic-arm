@@ -1,6 +1,6 @@
-*.bak
-*.swp
-*~
+ros2/build/
+ros2/install/
+ros2/log/
+__pycache__/
+*.pyc
 .DS_Store
-*.gcode
-*.3mf

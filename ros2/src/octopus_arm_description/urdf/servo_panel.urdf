@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<robot name="octopus_servo_panel">
+  <link name="panel_base"/>
+  <link name="servo_1_lower_px_dummy"/>
+  <joint name="servo_1_lower_px" type="revolute">
+    <parent link="panel_base"/>
+    <child link="servo_1_lower_px_dummy"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.0" velocity="3.0"/>
+  </joint>
+  <link name="servo_2_lower_nx_dummy"/>
+  <joint name="servo_2_lower_nx" type="revolute">
+    <parent link="panel_base"/>
+    <child link="servo_2_lower_nx_dummy"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.0" velocity="3.0"/>
+  </joint>
+  <link name="servo_3_lower_py_dummy"/>
+  <joint name="servo_3_lower_py" type="revolute">
+    <parent link="panel_base"/>
+    <child link="servo_3_lower_py_dummy"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.0" velocity="3.0"/>
+  </joint>
+  <link name="servo_4_lower_ny_dummy"/>
+  <joint name="servo_4_lower_ny" type="revolute">
+    <parent link="panel_base"/>
+    <child link="servo_4_lower_ny_dummy"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.0" velocity="3.0"/>
+  </joint>
+  <link name="servo_5_upper_px_dummy"/>
+  <joint name="servo_5_upper_px" type="revolute">
+    <parent link="panel_base"/>
+    <child link="servo_5_upper_px_dummy"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.0" velocity="3.0"/>
+  </joint>
+  <link name="servo_6_upper_nx_dummy"/>
+  <joint name="servo_6_upper_nx" type="revolute">
+    <parent link="panel_base"/>
+    <child link="servo_6_upper_nx_dummy"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.0" velocity="3.0"/>
+  </joint>
+  <link name="servo_7_upper_py_dummy"/>
+  <joint name="servo_7_upper_py" type="revolute">
+    <parent link="panel_base"/>
+    <child link="servo_7_upper_py_dummy"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.0" velocity="3.0"/>
+  </joint>
+  <link name="servo_8_upper_ny_dummy"/>
+  <joint name="servo_8_upper_ny" type="revolute">
+    <parent link="panel_base"/>
+    <child link="servo_8_upper_ny_dummy"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-1.5708" upper="1.5708" effort="1.0" velocity="3.0"/>
+  </joint>
+</robot>
