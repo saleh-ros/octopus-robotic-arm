@@ -29,3 +29,4 @@ setup(
         ],
     },
 )
+# ROS 2 package configuration (Linguist refresh)

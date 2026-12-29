@@ -2,8 +2,9 @@
 *.ino linguist-language=C++ linguist-detectable=true
 *.scad linguist-detectable=true
 *.rviz linguist-language=YAML linguist-detectable=true
-package.xml linguist-detectable=true
+*.xml linguist-detectable=true
 *.urdf linguist-generated=true
-*.stl linguist-detectable=false
-*.STL linguist-detectable=false
+*.stl linguist-vendored
+*.STL linguist-vendored
 *.cfg linguist-detectable=false
+*.gif linguist-vendored
