@@ -1,53 +1,53 @@
 # Octopus Robotic Arm
 
-A 15-segment, support-free FDM continuum robotic arm featuring a parametric OpenSCAD mechanical design, ROS 2 URDF description, 8-servo antagonistic tendon kinematics, and real-time RViz2 visualization.
-
-> **Status:** Active Development (Work in Progress) -- 3D-printable continuum hardware and ROS 2 8-servo RViz2 simulation are complete. Motorized base fabrication and microcontroller firmware integration are currently in progress.
+A 3D-printable, support-free **15-segment tendon-driven continuum robotic arm** paired with an ultra-light **4x MG90S quad-arch servo base**, a **ROS 2 Jazzy + RViz2** digital twin using exact CAD STL meshes, and a real-time **Arduino UNO R4 Minima** serial controller.
 
 ---
 
-## Simulation & Hardware Preview
+## Live Demo & 3D-Printed Prototype
 
-| ROS 2 / RViz2 8-Servo Tendon Simulation | 3D-Printed 15-Segment Prototype |
+| 3D-Printed Physical Prototype | ROS 2 / RViz2 Live Simulation & Control |
 | :---: | :---: |
-| ![RViz2 8-Servo Simulation](docs/media/rviz_demo.gif) | ![Printed Prototype](docs/images/prototype.jpeg) |
-
-[Watch / Download Full-Resolution Simulation Video (MP4)](docs/media/rviz_demo.mp4)
+| ![Printed Prototype](docs/media/printed_prototype.gif) | ![RViz2 Live Demo](docs/media/rviz_live_demo.gif) |
 
 ---
 
-## System Architecture
+## Key Features
 
-The continuum arm uses 15 tapered ball-and-socket vertebrae divided into two independently actuated sections driven by **8 base-mounted servos**:
+- **15-Segment Ball-and-Socket Continuum Arm (cad/arm.scad):**
+  - Tapered vertebrae (33 mm base to 19 mm tip) with self-supporting 45-deg ball-and-socket joints, anti-twist central spine bore, hourglass tendon channels, and base_mount (51 mm bolt-on flange with r = 14.1 mm PTFE sockets).
+- **Ultra-Light 4x MG90S Quad-Arch Servo Base (cad/servo_base_4x_mg90.scad):**
+  - 100% support-free FDM design tuned for a 0.4 mm nozzle (~35-44 g total filament).
+  - Vertical-winch pulley orientation (40.4 mm spoked pulleys, 36.6 mm V-groove, 57.5 mm linear pull over 180 deg) aligned directly tangent beneath the r = 14.1 mm tendon ports.
+  - Exact flush outer-face tapered pockets for uncut 32.5 mm stock MG90S double-arm horns.
+- **ROS 2 Jazzy Digital Twin (ros2/src/octopus_arm_description):**
+  - Procedurally generated URDF referencing **22 exact STL meshes** exported directly from OpenSCAD.
+  - Real-time 4-tendon continuum kinematics node (tendon_kinematics) with live red tendon MarkerArray visualization in RViz2.
+- **Real-Time Hardware Synchronization (firmware/ + arduino_bridge):**
+  - Simultaneous control of the RViz2 digital twin and physical MG90S servos via **Arduino UNO R4 Minima** over 115200 baud USB serial.
 
-| Parameter | Specification |
-| :--- | :--- |
-| Total Segments | 15 tapered ball-and-socket vertebrae |
-| Arm Length | ~270 mm (18 mm per segment) |
-| Taper Profile | 33 mm base diameter to 19 mm tip diameter |
-| Lower Section (Segments 1-5) | 4 antagonistic servos (`servo_1_lower_px` to `servo_4_lower_ny`) |
-| Upper Section (Segments 6-15) | 4 antagonistic servos (`servo_5_upper_px` to `servo_8_upper_ny`) |
-| Per-Segment Range | +/-0.35 rad (~+/-20 deg) on both Pitch and Roll axes |
-| Fabrication | Support-free FDM 3D printing (45 deg socket geometry) |
+---
 
-### ROS 2 Control Pipeline
+## Wiring & Pinout (Arduino UNO R4 Minima)
 
-```text
-[joint_state_publisher_gui (8 Servo Sliders)]
-                     |
-              /servo_commands
-                     v
-            [tendon_kinematics]
-      (Constant-Curvature Tendon Mapping)
-                     |
-               /joint_states
-                     v
-         [robot_state_publisher] ---> [RViz2 Visualization]
-```
+| ROS 2 Joint Name | Arm Axis | Arduino UNO R4 Minima Pin |
+| :--- | :---: | :---: |
+| servo_0_xp | +X Tendon | **D9** |
+| servo_1_yp | +Y Tendon | **D6** |
+| servo_2_xm | -X Tendon | **D5** |
+| servo_3_ym | -Y Tendon | **D3** |
 
-* **Lower 4 Servos (Cyan Horns):** Bend segments 1-5 across +/-X and +/-Y axes.
-* **Upper 4 Servos (Amber Horns):** Independently bend segments 6-15 for compound curves and S-shapes.
-* The `/servo_commands` topic is structured to bridge directly to an embedded microcontroller (ESP32 / Arduino) for synchronized sim-to-real actuation.
+> **Power Note:** Power the four MG90S servos from a dedicated **5V (>= 2A)** external power supply and connect **GND** in common with the Arduino UNO R4 Minima. Do not power the servos directly from the Arduino 5V pin.
+
+---
+
+## 3D Printing & Fabrication
+
+Ready-to-slice support-free STL plates (tuned for 0.4 mm nozzle, 0.2 mm layer height, 3 walls, 15% Gyroid infill):
+
+- stl/octopus_arm_plate.stl — Full 15-segment arm (base_mount, 15 vertebrae, tip_cap)
+- stl/servo_base_4x_mg90_nozzle04.stl — Complete 4-servo base (servo_ring, upside-down arch_crown, 4x spoked pulleys)
+- stl/fit_test_1servo_1pulley_nozzle04.stl — Quick ~6 g fit-test (1 pulley + 1 MG90S pylon)
 
 ---
 
@@ -56,92 +56,49 @@ The continuum arm uses 15 tapered ball-and-socket vertebrae divided into two ind
 ```text
 octopus-robotic-arm/
 ├── cad/
-│   └── arm.scad                        # Parametric OpenSCAD model
-├── docs/
-│   ├── images/
-│   │   └── prototype.jpeg              # Printed continuum prototype
-│   └── media/
-│       ├── rviz_demo.gif               # Inline RViz2 simulation preview
-│       └── rviz_demo.mp4               # Full-resolution RViz2 recording
-├── ros2/
-│   └── src/
-│       └── octopus_arm_description/
-│           ├── launch/
-│           │   └── display_servos.launch.py
-│           ├── octopus_arm_description/
-│           │   └── tendon_kinematics.py
-│           ├── rviz/
-│           │   └── octopus_arm.rviz
-│           ├── scripts/
-│           │   └── generate_urdf.py    # Procedural URDF generator
-│           ├── urdf/
-│           │   ├── octopus_arm.urdf
-│           │   └── servo_panel.urdf
-│           ├── package.xml
-│           └── setup.py
+│   ├── arm.scad                        # 15-segment parametric continuum arm
+│   └── servo_base_4x_mg90.scad         # Ultra-light quad-arch 4x MG90S servo base
 ├── stl/
-│   └── octopus_arm_plate.stl           # Print-ready full build plate
-├── LICENSE
-└── README.md
+│   ├── octopus_arm_plate.stl
+│   ├── servo_base_4x_mg90_nozzle04.stl
+│   └── fit_test_1servo_1pulley_nozzle04.stl
+├── firmware/
+│   └── octopus_arm_r4_minima/
+│       └── octopus_arm_r4_minima.ino   # 4-servo 115200-baud serial firmware (pins 9, 6, 5, 3)
+├── ros2/src/octopus_arm_description/
+│   ├── launch/display_servos.launch.py # Launches RViz2 + Slider GUI + Kinematics + Arduino Bridge
+│   ├── meshes/                         # 22 exact STL meshes exported from OpenSCAD
+│   ├── octopus_arm_description/
+│   │   ├── tendon_kinematics.py        # 4-tendon continuum kinematics & tendon markers
+│   │   └── arduino_servo_bridge.py     # Live ROS 2 -> Arduino R4 Minima serial bridge
+│   ├── rviz/octopus_arm.rviz
+│   ├── scripts/generate_urdf.py        # Procedural URDF generator
+│   └── urdf/
+└── docs/media/
+    ├── printed_prototype.gif
+    └── rviz_live_demo.gif
 ```
 
 ---
 
-## Running the ROS 2 Simulation
+## Quick Start (ROS 2 Jazzy + Arduino UNO R4 Minima)
 
-Tested on **Ubuntu 24.04 LTS** with **ROS 2 Jazzy**.
-
-### 1. Install Dependencies
-
+1. **Upload Firmware:** Open firmware/octopus_arm_r4_minima/octopus_arm_r4_minima.ino in Arduino IDE, select **Arduino UNO R4 Minima**, upload, and close the Serial Monitor.
+2. **Install Serial Dependency (once):**
 ```bash
-sudo apt update
-sudo apt install -y \
-  ros-jazzy-robot-state-publisher \
-  ros-jazzy-joint-state-publisher-gui \
-  ros-jazzy-rviz2 \
-  python3-colcon-common-extensions
+sudo apt install -y python3-serial
 ```
-
-### 2. Clone and Build
-
+3. **Build & Launch Simultaneous Simulation + Hardware Control:**
 ```bash
-git clone https://github.com/saleh-ros/octopus-robotic-arm.git
-cd octopus-robotic-arm/ros2
+cd ros2
 source /opt/ros/jazzy/setup.bash
 colcon build --symlink-install
-```
-
-### 3. Launch RViz2 (8-Servo Tendon Control)
-
-```bash
 source install/setup.bash
 ros2 launch octopus_arm_description display_servos.launch.py
 ```
-
-Use the 8 sliders in the GUI window (`servo_1_lower_px` through `servo_8_upper_ny`) to actuate the lower and upper continuum sections and observe synchronized servo horn rotation on the base.
-
-### Regenerating the URDF (Optional)
-
-If you modify geometric parameters (segment count, length, taper, or joint limits) inside `scripts/generate_urdf.py`, regenerate the URDF files and rebuild:
-
-```bash
-python3 src/octopus_arm_description/scripts/generate_urdf.py
-colcon build --symlink-install
-```
-
----
-
-## Roadmap
-
-- [x] Parametric 15-segment support-free OpenSCAD design & printable STL plate
-- [x] Procedural ROS 2 URDF with 15 gimbal segments and 8 base-mounted servos
-- [x] 8-servo antagonistic tendon kinematics node and RViz2 simulation
-- [ ] Motorized 8-servo base enclosure CAD & 3D print
-- [ ] Microcontroller firmware (ESP32 / micro-ROS or Serial bridge) subscribed to `/servo_commands`
-- [ ] Inverse kinematics solver for 3D tip trajectory tracking
 
 ---
 
 ## License
 
-This project is licensed under the terms of the [LICENSE](LICENSE) file.
+Distributed under the MIT License. See LICENSE for details.

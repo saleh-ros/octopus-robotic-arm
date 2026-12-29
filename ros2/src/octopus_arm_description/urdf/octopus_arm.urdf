@@ -1,1002 +1,508 @@
 <?xml version="1.0"?>
 <robot name="octopus_robotic_arm">
 
-  <material name="matte_black"><color rgba="0.10 0.10 0.10 1.0"/></material>
-  <material name="dark_metal"><color rgba="0.24 0.24 0.26 1.0"/></material>
-  <material name="lower_white"><color rgba="0.90 0.90 0.92 1.0"/></material>
-  <material name="upper_titanium"><color rgba="0.58 0.60 0.64 1.0"/></material>
-  <material name="joint_ball"><color rgba="0.32 0.32 0.35 1.0"/></material>
-  <material name="accent_cyan"><color rgba="0.15 0.75 0.90 1.0"/></material>
-  <material name="accent_amber"><color rgba="0.95 0.65 0.15 1.0"/></material>
+  <!-- Materials -->
+  <material name="dark_frame"><color rgba="0.18 0.20 0.24 1.0"/></material>
+  <material name="arch_grey"><color rgba="0.28 0.31 0.36 1.0"/></material>
+  <material name="servo_blue"><color rgba="0.10 0.38 0.84 1.0"/></material>
+  <material name="pulley_cyan"><color rgba="0.08 0.78 0.92 1.0"/></material>
+  <material name="horn_white"><color rgba="0.96 0.96 0.98 1.0"/></material>
+  <material name="arm_silver"><color rgba="0.86 0.88 0.92 1.0"/></material>
+  <material name="arm_dark"><color rgba="0.72 0.76 0.82 1.0"/></material>
+  <material name="tip_gold"><color rgba="0.92 0.72 0.18 1.0"/></material>
 
-  <!-- Base housing containing 8 servos -->
+  <!-- Base Link: Quad-Arch Spaceframe + 4x MG90S Servo Bodies -->
   <link name="base_link">
-    <visual>
-      <origin xyz="0 0 0.0300" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0680" length="0.0600"/></geometry>
-      <material name="matte_black"/>
+    <visual name="servo_ring">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/servo_ring.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="dark_frame"/>
     </visual>
-    <collision>
-      <origin xyz="0 0 0.0300" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0680" length="0.0600"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.6"/>
-      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.0015"/>
-    </inertial>
+    <visual name="arch_crown">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/arch_crown.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arch_grey"/>
+    </visual>
+    <visual name="mg90s_body_0">
+      <origin xyz="0 0 0" rpy="0 0 0.000000"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/mg90s_servo.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <visual name="mg90s_body_1">
+      <origin xyz="0 0 0" rpy="0 0 1.570796"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/mg90s_servo.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <visual name="mg90s_body_2">
+      <origin xyz="0 0 0" rpy="0 0 3.141593"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/mg90s_servo.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="servo_blue"/>
+    </visual>
+    <visual name="mg90s_body_3">
+      <origin xyz="0 0 0" rpy="0 0 4.712389"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/mg90s_servo.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="servo_blue"/>
+    </visual>
   </link>
 
-  <link name="servo_1_lower_px_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><box size="0.016 0.012 0.022"/></geometry>
-      <material name="dark_metal"/>
-    </visual>
-  </link>
-  <joint name="servo_1_lower_px_mount" type="fixed">
+  <joint name="servo_0_xp" type="revolute">
     <parent link="base_link"/>
-    <child link="servo_1_lower_px_body"/>
-    <origin xyz="0.0520 0.0000 0.0490" rpy="0 0 0.0000"/>
+    <child link="pulley_0_link"/>
+    <origin xyz="0.032400 0.000000 0.025200" rpy="0 0 0.000000"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="6.0"/>
   </joint>
-  <link name="servo_1_lower_px_horn">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0065" length="0.004"/></geometry>
-      <material name="accent_cyan"/>
+  <link name="pulley_0_link">
+    <visual name="pulley_mesh">
+      <origin xyz="0 0.002700 0" rpy="1.570796 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/tendon_pulley.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pulley_cyan"/>
     </visual>
-    <visual>
-      <origin xyz="0.007 0 0.001" rpy="0 0 0"/>
-      <geometry><box size="0.014 0.0035 0.003"/></geometry>
-      <material name="accent_cyan"/>
+    <visual name="horn_mesh">
+      <origin xyz="0 0.002700 0" rpy="1.570796 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/mg90s_horn.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="horn_white"/>
     </visual>
   </link>
-  <joint name="servo_1_lower_px" type="revolute">
-    <parent link="servo_1_lower_px_body"/>
-    <child link="servo_1_lower_px_horn"/>
-    <origin xyz="0 0 0.0135" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="4.0"/>
-  </joint>
 
-  <link name="servo_2_lower_nx_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><box size="0.016 0.012 0.022"/></geometry>
-      <material name="dark_metal"/>
-    </visual>
-  </link>
-  <joint name="servo_2_lower_nx_mount" type="fixed">
+  <joint name="servo_1_yp" type="revolute">
     <parent link="base_link"/>
-    <child link="servo_2_lower_nx_body"/>
-    <origin xyz="-0.0520 0.0000 0.0490" rpy="0 0 3.1416"/>
+    <child link="pulley_1_link"/>
+    <origin xyz="0.000000 0.032400 0.025200" rpy="0 0 1.570796"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="6.0"/>
   </joint>
-  <link name="servo_2_lower_nx_horn">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0065" length="0.004"/></geometry>
-      <material name="accent_cyan"/>
+  <link name="pulley_1_link">
+    <visual name="pulley_mesh">
+      <origin xyz="0 0.002700 0" rpy="1.570796 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/tendon_pulley.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pulley_cyan"/>
     </visual>
-    <visual>
-      <origin xyz="0.007 0 0.001" rpy="0 0 0"/>
-      <geometry><box size="0.014 0.0035 0.003"/></geometry>
-      <material name="accent_cyan"/>
+    <visual name="horn_mesh">
+      <origin xyz="0 0.002700 0" rpy="1.570796 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/mg90s_horn.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="horn_white"/>
     </visual>
   </link>
-  <joint name="servo_2_lower_nx" type="revolute">
-    <parent link="servo_2_lower_nx_body"/>
-    <child link="servo_2_lower_nx_horn"/>
-    <origin xyz="0 0 0.0135" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="4.0"/>
-  </joint>
 
-  <link name="servo_3_lower_py_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><box size="0.016 0.012 0.022"/></geometry>
-      <material name="dark_metal"/>
-    </visual>
-  </link>
-  <joint name="servo_3_lower_py_mount" type="fixed">
+  <joint name="servo_2_xm" type="revolute">
     <parent link="base_link"/>
-    <child link="servo_3_lower_py_body"/>
-    <origin xyz="0.0000 0.0520 0.0490" rpy="0 0 1.5708"/>
+    <child link="pulley_2_link"/>
+    <origin xyz="-0.032400 0.000000 0.025200" rpy="0 0 3.141593"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="6.0"/>
   </joint>
-  <link name="servo_3_lower_py_horn">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0065" length="0.004"/></geometry>
-      <material name="accent_cyan"/>
+  <link name="pulley_2_link">
+    <visual name="pulley_mesh">
+      <origin xyz="0 0.002700 0" rpy="1.570796 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/tendon_pulley.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pulley_cyan"/>
     </visual>
-    <visual>
-      <origin xyz="0.007 0 0.001" rpy="0 0 0"/>
-      <geometry><box size="0.014 0.0035 0.003"/></geometry>
-      <material name="accent_cyan"/>
+    <visual name="horn_mesh">
+      <origin xyz="0 0.002700 0" rpy="1.570796 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/mg90s_horn.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="horn_white"/>
     </visual>
   </link>
-  <joint name="servo_3_lower_py" type="revolute">
-    <parent link="servo_3_lower_py_body"/>
-    <child link="servo_3_lower_py_horn"/>
-    <origin xyz="0 0 0.0135" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="4.0"/>
-  </joint>
 
-  <link name="servo_4_lower_ny_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><box size="0.016 0.012 0.022"/></geometry>
-      <material name="dark_metal"/>
-    </visual>
-  </link>
-  <joint name="servo_4_lower_ny_mount" type="fixed">
+  <joint name="servo_3_ym" type="revolute">
     <parent link="base_link"/>
-    <child link="servo_4_lower_ny_body"/>
-    <origin xyz="-0.0000 -0.0520 0.0490" rpy="0 0 4.7124"/>
+    <child link="pulley_3_link"/>
+    <origin xyz="-0.000000 -0.032400 0.025200" rpy="0 0 4.712389"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="6.0"/>
   </joint>
-  <link name="servo_4_lower_ny_horn">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0065" length="0.004"/></geometry>
-      <material name="accent_cyan"/>
+  <link name="pulley_3_link">
+    <visual name="pulley_mesh">
+      <origin xyz="0 0.002700 0" rpy="1.570796 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/tendon_pulley.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="pulley_cyan"/>
     </visual>
-    <visual>
-      <origin xyz="0.007 0 0.001" rpy="0 0 0"/>
-      <geometry><box size="0.014 0.0035 0.003"/></geometry>
-      <material name="accent_cyan"/>
+    <visual name="horn_mesh">
+      <origin xyz="0 0.002700 0" rpy="1.570796 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/mg90s_horn.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="horn_white"/>
     </visual>
   </link>
-  <joint name="servo_4_lower_ny" type="revolute">
-    <parent link="servo_4_lower_ny_body"/>
-    <child link="servo_4_lower_ny_horn"/>
-    <origin xyz="0 0 0.0135" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="4.0"/>
-  </joint>
 
-  <link name="servo_5_upper_px_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><box size="0.016 0.012 0.022"/></geometry>
-      <material name="dark_metal"/>
-    </visual>
-  </link>
-  <joint name="servo_5_upper_px_mount" type="fixed">
+  <joint name="base_mount_fixed" type="fixed">
     <parent link="base_link"/>
-    <child link="servo_5_upper_px_body"/>
-    <origin xyz="0.0368 0.0368 0.0490" rpy="0 0 0.7854"/>
+    <child link="arm_base_mount_link"/>
+    <origin xyz="0 0 0.051700" rpy="0 0 0"/>
   </joint>
-  <link name="servo_5_upper_px_horn">
+  <link name="arm_base_mount_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0065" length="0.004"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <visual>
-      <origin xyz="0.007 0 0.001" rpy="0 0 0"/>
-      <geometry><box size="0.014 0.0035 0.003"/></geometry>
-      <material name="accent_amber"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/base_mount.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_dark"/>
     </visual>
   </link>
-  <joint name="servo_5_upper_px" type="revolute">
-    <parent link="servo_5_upper_px_body"/>
-    <child link="servo_5_upper_px_horn"/>
-    <origin xyz="0 0 0.0135" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="4.0"/>
-  </joint>
 
-  <link name="servo_6_upper_nx_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><box size="0.016 0.012 0.022"/></geometry>
-      <material name="dark_metal"/>
-    </visual>
-  </link>
-  <joint name="servo_6_upper_nx_mount" type="fixed">
-    <parent link="base_link"/>
-    <child link="servo_6_upper_nx_body"/>
-    <origin xyz="-0.0368 -0.0368 0.0490" rpy="0 0 3.9270"/>
-  </joint>
-  <link name="servo_6_upper_nx_horn">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0065" length="0.004"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <visual>
-      <origin xyz="0.007 0 0.001" rpy="0 0 0"/>
-      <geometry><box size="0.014 0.0035 0.003"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-  </link>
-  <joint name="servo_6_upper_nx" type="revolute">
-    <parent link="servo_6_upper_nx_body"/>
-    <child link="servo_6_upper_nx_horn"/>
-    <origin xyz="0 0 0.0135" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="4.0"/>
-  </joint>
-
-  <link name="servo_7_upper_py_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><box size="0.016 0.012 0.022"/></geometry>
-      <material name="dark_metal"/>
-    </visual>
-  </link>
-  <joint name="servo_7_upper_py_mount" type="fixed">
-    <parent link="base_link"/>
-    <child link="servo_7_upper_py_body"/>
-    <origin xyz="-0.0368 0.0368 0.0490" rpy="0 0 2.3562"/>
-  </joint>
-  <link name="servo_7_upper_py_horn">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0065" length="0.004"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <visual>
-      <origin xyz="0.007 0 0.001" rpy="0 0 0"/>
-      <geometry><box size="0.014 0.0035 0.003"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-  </link>
-  <joint name="servo_7_upper_py" type="revolute">
-    <parent link="servo_7_upper_py_body"/>
-    <child link="servo_7_upper_py_horn"/>
-    <origin xyz="0 0 0.0135" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="4.0"/>
-  </joint>
-
-  <link name="servo_8_upper_ny_body">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><box size="0.016 0.012 0.022"/></geometry>
-      <material name="dark_metal"/>
-    </visual>
-  </link>
-  <joint name="servo_8_upper_ny_mount" type="fixed">
-    <parent link="base_link"/>
-    <child link="servo_8_upper_ny_body"/>
-    <origin xyz="0.0368 -0.0368 0.0490" rpy="0 0 5.4978"/>
-  </joint>
-  <link name="servo_8_upper_ny_horn">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0065" length="0.004"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <visual>
-      <origin xyz="0.007 0 0.001" rpy="0 0 0"/>
-      <geometry><box size="0.014 0.0035 0.003"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-  </link>
-  <joint name="servo_8_upper_ny" type="revolute">
-    <parent link="servo_8_upper_ny_body"/>
-    <child link="servo_8_upper_ny_horn"/>
-    <origin xyz="0 0 0.0135" rpy="0 0 0"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-1.5708" upper="1.5708" effort="2.0" velocity="4.0"/>
-  </joint>
-
-  <!-- Segment 01 (Lower Section) -->
-  <link name="seg_01_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
-  <joint name="seg_01_pitch" type="revolute">
-    <parent link="base_link"/>
-    <child link="seg_01_gimbal"/>
-    <origin xyz="0 0 0.0640" rpy="0 0 0"/>
+  <joint name="seg_0_pitch" type="revolute">
+    <parent link="arm_base_mount_link"/>
+    <child link="seg_0_mid"/>
+    <origin xyz="0 0 0.018300" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <joint name="seg_01_roll" type="revolute">
-    <parent link="seg_01_gimbal"/>
-    <child link="seg_01_link"/>
+  <link name="seg_0_mid"/>
+  <joint name="seg_0_roll" type="revolute">
+    <parent link="seg_0_mid"/>
+    <child link="seg_0_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <link name="seg_01_link">
+  <link name="seg_0_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0086"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_0.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_silver"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0165" length="0.0112"/></geometry>
-      <material name="lower_white"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0165 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_cyan"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0165" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 02 (Lower Section) -->
-  <link name="seg_02_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
-  <joint name="seg_02_pitch" type="revolute">
-    <parent link="seg_01_link"/>
-    <child link="seg_02_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+  <joint name="seg_1_pitch" type="revolute">
+    <parent link="seg_0_link"/>
+    <child link="seg_1_mid"/>
+    <origin xyz="0 0 0.019662" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <joint name="seg_02_roll" type="revolute">
-    <parent link="seg_02_gimbal"/>
-    <child link="seg_02_link"/>
+  <link name="seg_1_mid"/>
+  <joint name="seg_1_roll" type="revolute">
+    <parent link="seg_1_mid"/>
+    <child link="seg_1_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <link name="seg_02_link">
+  <link name="seg_1_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0083"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_1.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_dark"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0160" length="0.0112"/></geometry>
-      <material name="lower_white"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0160 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_cyan"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0160" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 03 (Lower Section) -->
-  <link name="seg_03_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
-  <joint name="seg_03_pitch" type="revolute">
-    <parent link="seg_02_link"/>
-    <child link="seg_03_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+  <joint name="seg_2_pitch" type="revolute">
+    <parent link="seg_1_link"/>
+    <child link="seg_2_mid"/>
+    <origin xyz="0 0 0.019256" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <joint name="seg_03_roll" type="revolute">
-    <parent link="seg_03_gimbal"/>
-    <child link="seg_03_link"/>
+  <link name="seg_2_mid"/>
+  <joint name="seg_2_roll" type="revolute">
+    <parent link="seg_2_mid"/>
+    <child link="seg_2_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <link name="seg_03_link">
+  <link name="seg_2_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0081"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_2.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_silver"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0155" length="0.0112"/></geometry>
-      <material name="lower_white"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0155 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_cyan"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0155" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 04 (Lower Section) -->
-  <link name="seg_04_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
-  <joint name="seg_04_pitch" type="revolute">
-    <parent link="seg_03_link"/>
-    <child link="seg_04_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+  <joint name="seg_3_pitch" type="revolute">
+    <parent link="seg_2_link"/>
+    <child link="seg_3_mid"/>
+    <origin xyz="0 0 0.018851" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <joint name="seg_04_roll" type="revolute">
-    <parent link="seg_04_gimbal"/>
-    <child link="seg_04_link"/>
+  <link name="seg_3_mid"/>
+  <joint name="seg_3_roll" type="revolute">
+    <parent link="seg_3_mid"/>
+    <child link="seg_3_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <link name="seg_04_link">
+  <link name="seg_3_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0078"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_3.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_dark"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0150" length="0.0112"/></geometry>
-      <material name="lower_white"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0150 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_cyan"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0150" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 05 (Lower Section) -->
-  <link name="seg_05_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
-  <joint name="seg_05_pitch" type="revolute">
-    <parent link="seg_04_link"/>
-    <child link="seg_05_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+  <joint name="seg_4_pitch" type="revolute">
+    <parent link="seg_3_link"/>
+    <child link="seg_4_mid"/>
+    <origin xyz="0 0 0.018446" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <joint name="seg_05_roll" type="revolute">
-    <parent link="seg_05_gimbal"/>
-    <child link="seg_05_link"/>
+  <link name="seg_4_mid"/>
+  <joint name="seg_4_roll" type="revolute">
+    <parent link="seg_4_mid"/>
+    <child link="seg_4_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <link name="seg_05_link">
+  <link name="seg_4_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0075"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_4.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_silver"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0145" length="0.0112"/></geometry>
-      <material name="lower_white"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0145 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_cyan"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0145" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 06 (Upper Section) -->
-  <link name="seg_06_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
-  <joint name="seg_06_pitch" type="revolute">
-    <parent link="seg_05_link"/>
-    <child link="seg_06_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+  <joint name="seg_5_pitch" type="revolute">
+    <parent link="seg_4_link"/>
+    <child link="seg_5_mid"/>
+    <origin xyz="0 0 0.018041" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <joint name="seg_06_roll" type="revolute">
-    <parent link="seg_06_gimbal"/>
-    <child link="seg_06_link"/>
+  <link name="seg_5_mid"/>
+  <joint name="seg_5_roll" type="revolute">
+    <parent link="seg_5_mid"/>
+    <child link="seg_5_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <link name="seg_06_link">
+  <link name="seg_5_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0073"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_5.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_dark"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0140" length="0.0112"/></geometry>
-      <material name="upper_titanium"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0140 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0140" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 07 (Upper Section) -->
-  <link name="seg_07_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
-  <joint name="seg_07_pitch" type="revolute">
-    <parent link="seg_06_link"/>
-    <child link="seg_07_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+  <joint name="seg_6_pitch" type="revolute">
+    <parent link="seg_5_link"/>
+    <child link="seg_6_mid"/>
+    <origin xyz="0 0 0.017635" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <joint name="seg_07_roll" type="revolute">
-    <parent link="seg_07_gimbal"/>
-    <child link="seg_07_link"/>
+  <link name="seg_6_mid"/>
+  <joint name="seg_6_roll" type="revolute">
+    <parent link="seg_6_mid"/>
+    <child link="seg_6_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <link name="seg_07_link">
+  <link name="seg_6_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0070"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_6.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_silver"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0135" length="0.0112"/></geometry>
-      <material name="upper_titanium"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0135 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0135" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 08 (Upper Section) -->
-  <link name="seg_08_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
-  <joint name="seg_08_pitch" type="revolute">
-    <parent link="seg_07_link"/>
-    <child link="seg_08_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+  <joint name="seg_7_pitch" type="revolute">
+    <parent link="seg_6_link"/>
+    <child link="seg_7_mid"/>
+    <origin xyz="0 0 0.017230" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <joint name="seg_08_roll" type="revolute">
-    <parent link="seg_08_gimbal"/>
-    <child link="seg_08_link"/>
+  <link name="seg_7_mid"/>
+  <joint name="seg_7_roll" type="revolute">
+    <parent link="seg_7_mid"/>
+    <child link="seg_7_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <link name="seg_08_link">
+  <link name="seg_7_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0068"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_7.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_dark"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0130" length="0.0112"/></geometry>
-      <material name="upper_titanium"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0130 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0130" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 09 (Upper Section) -->
-  <link name="seg_09_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
-  <joint name="seg_09_pitch" type="revolute">
-    <parent link="seg_08_link"/>
-    <child link="seg_09_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+  <joint name="seg_8_pitch" type="revolute">
+    <parent link="seg_7_link"/>
+    <child link="seg_8_mid"/>
+    <origin xyz="0 0 0.016825" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <joint name="seg_09_roll" type="revolute">
-    <parent link="seg_09_gimbal"/>
-    <child link="seg_09_link"/>
+  <link name="seg_8_mid"/>
+  <joint name="seg_8_roll" type="revolute">
+    <parent link="seg_8_mid"/>
+    <child link="seg_8_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <link name="seg_09_link">
+  <link name="seg_8_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0065"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_8.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_silver"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0125" length="0.0112"/></geometry>
-      <material name="upper_titanium"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0125 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0125" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 10 (Upper Section) -->
-  <link name="seg_10_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
+  <joint name="seg_9_pitch" type="revolute">
+    <parent link="seg_8_link"/>
+    <child link="seg_9_mid"/>
+    <origin xyz="0 0 0.016420" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
+  </joint>
+  <link name="seg_9_mid"/>
+  <joint name="seg_9_roll" type="revolute">
+    <parent link="seg_9_mid"/>
+    <child link="seg_9_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
+  </joint>
+  <link name="seg_9_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_9.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_dark"/>
+    </visual>
   </link>
+
   <joint name="seg_10_pitch" type="revolute">
-    <parent link="seg_09_link"/>
-    <child link="seg_10_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+    <parent link="seg_9_link"/>
+    <child link="seg_10_mid"/>
+    <origin xyz="0 0 0.016014" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
+  <link name="seg_10_mid"/>
   <joint name="seg_10_roll" type="revolute">
-    <parent link="seg_10_gimbal"/>
+    <parent link="seg_10_mid"/>
     <child link="seg_10_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
   <link name="seg_10_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0062"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_10.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_silver"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0120" length="0.0112"/></geometry>
-      <material name="upper_titanium"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0120 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0120" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 11 (Upper Section) -->
-  <link name="seg_11_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
   <joint name="seg_11_pitch" type="revolute">
     <parent link="seg_10_link"/>
-    <child link="seg_11_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+    <child link="seg_11_mid"/>
+    <origin xyz="0 0 0.015609" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
+  <link name="seg_11_mid"/>
   <joint name="seg_11_roll" type="revolute">
-    <parent link="seg_11_gimbal"/>
+    <parent link="seg_11_mid"/>
     <child link="seg_11_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
   <link name="seg_11_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0060"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_11.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_dark"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0115" length="0.0112"/></geometry>
-      <material name="upper_titanium"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0115 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0115" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 12 (Upper Section) -->
-  <link name="seg_12_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
   <joint name="seg_12_pitch" type="revolute">
     <parent link="seg_11_link"/>
-    <child link="seg_12_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+    <child link="seg_12_mid"/>
+    <origin xyz="0 0 0.015204" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
+  <link name="seg_12_mid"/>
   <joint name="seg_12_roll" type="revolute">
-    <parent link="seg_12_gimbal"/>
+    <parent link="seg_12_mid"/>
     <child link="seg_12_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
   <link name="seg_12_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0057"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_12.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_silver"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0110" length="0.0112"/></geometry>
-      <material name="upper_titanium"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0110 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0110" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 13 (Upper Section) -->
-  <link name="seg_13_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
   <joint name="seg_13_pitch" type="revolute">
     <parent link="seg_12_link"/>
-    <child link="seg_13_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+    <child link="seg_13_mid"/>
+    <origin xyz="0 0 0.014799" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
+  <link name="seg_13_mid"/>
   <joint name="seg_13_roll" type="revolute">
-    <parent link="seg_13_gimbal"/>
+    <parent link="seg_13_mid"/>
     <child link="seg_13_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
   <link name="seg_13_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0055"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_13.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_dark"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0105" length="0.0112"/></geometry>
-      <material name="upper_titanium"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0105 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0105" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 14 (Upper Section) -->
-  <link name="seg_14_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
   <joint name="seg_14_pitch" type="revolute">
     <parent link="seg_13_link"/>
-    <child link="seg_14_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+    <child link="seg_14_mid"/>
+    <origin xyz="0 0 0.014393" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
+  <link name="seg_14_mid"/>
   <joint name="seg_14_roll" type="revolute">
-    <parent link="seg_14_gimbal"/>
+    <parent link="seg_14_mid"/>
     <child link="seg_14_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
   <link name="seg_14_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0052"/></geometry>
-      <material name="joint_ball"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/vertebra_14.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="arm_silver"/>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0100" length="0.0112"/></geometry>
-      <material name="upper_titanium"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0100 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0100" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
   </link>
 
-  <!-- Segment 15 (Upper Section) -->
-  <link name="seg_15_gimbal">
-    <inertial>
-      <mass value="0.001"/>
-      <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
-    </inertial>
-  </link>
-  <joint name="seg_15_pitch" type="revolute">
+  <joint name="tip_pitch" type="revolute">
     <parent link="seg_14_link"/>
-    <child link="seg_15_gimbal"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
+    <child link="tip_mid"/>
+    <origin xyz="0 0 0.013988" rpy="0 0 0"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <joint name="seg_15_roll" type="revolute">
-    <parent link="seg_15_gimbal"/>
-    <child link="seg_15_link"/>
+  <link name="tip_mid"/>
+  <joint name="tip_roll" type="revolute">
+    <parent link="tip_mid"/>
+    <child link="tip_cap_link"/>
     <origin xyz="0 0 0" rpy="0 0 0"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.35" upper="0.35" effort="1.0" velocity="3.0"/>
+    <limit lower="-0.26" upper="0.26" effort="1.0" velocity="4.0"/>
   </joint>
-  <link name="seg_15_link">
+  <link name="tip_cap_link">
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0049"/></geometry>
-      <material name="joint_ball"/>
-    </visual>
-    <visual>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0095" length="0.0112"/></geometry>
-      <material name="upper_titanium"/>
-    </visual>
-    <visual>
-      <origin xyz="0.0095 0 0.0090" rpy="0 0 0"/>
-      <geometry><box size="0.0025 0.0035 0.005"/></geometry>
-      <material name="accent_amber"/>
-    </visual>
-    <collision>
-      <origin xyz="0 0 0.0090" rpy="0 0 0"/>
-      <geometry><cylinder radius="0.0095" length="0.0126"/></geometry>
-    </collision>
-    <inertial>
-      <mass value="0.015"/>
-      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
-    </inertial>
-  </link>
-
-  <link name="tip_link">
-    <visual>
-      <origin xyz="0 0 0" rpy="0 0 0"/>
-      <geometry><sphere radius="0.0071"/></geometry>
-      <material name="accent_amber"/>
+      <geometry><mesh filename="package://octopus_arm_description/meshes/tip_cap.stl" scale="0.001 0.001 0.001"/></geometry>
+      <material name="tip_gold"/>
     </visual>
   </link>
-  <joint name="tip_fixed_joint" type="fixed">
-    <parent link="seg_15_link"/>
-    <child link="tip_link"/>
-    <origin xyz="0 0 0.0180" rpy="0 0 0"/>
-  </joint>
 </robot>

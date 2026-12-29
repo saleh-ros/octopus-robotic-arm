@@ -6,41 +6,31 @@ Panels:
 Visualization Manager:
   Class: ""
   Displays:
-    - Alpha: 0.4
-      Cell Size: 0.05
-      Class: rviz_default_plugins/Grid
-      Color: 80; 80; 80
+    - Class: rviz_default_plugins/Grid
       Enabled: true
       Name: Grid
-      Plane: XY
+      Cell Size: 0.05
       Plane Cell Count: 12
+      Color: 70; 76; 86
       Reference Frame: <Fixed Frame>
-    - Alpha: 1.0
-      Class: rviz_default_plugins/RobotModel
-      Collision Enabled: false
+    - Class: rviz_default_plugins/RobotModel
       Description Source: Topic
       Description Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        History Policy: Keep Last
-        Reliability Policy: Reliable
         Value: /robot_description
       Enabled: true
-      Name: RobotModel
+      Name: OctopusArm
       Visual Enabled: true
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: Tendons
+      Topic:
+        Value: /tendon_markers
     - Class: rviz_default_plugins/TF
       Enabled: false
-      Frame Timeout: 15
-      Frames:
-        All Enabled: true
-      Marker Scale: 0.04
       Name: TF
-      Show Arrows: true
-      Show Axes: true
-      Show Names: false
   Enabled: true
   Global Options:
-    Background Color: 18; 18; 20
+    Background Color: 18; 20; 24
     Fixed Frame: base_link
     Frame Rate: 30
   Name: root
@@ -51,15 +41,13 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 0.65
+      Distance: 0.56
       Focal Point:
         X: 0.0
         Y: 0.0
         Z: 0.17
-      Name: Current View
-      Pitch: 0.30
-      Target Frame: <Fixed Frame>
-      Yaw: 0.785
+      Pitch: 0.32
+      Yaw: 0.72
 Window Geometry:
   Height: 820
-  Width: 1280
+  Width: 1220

@@ -1,6 +1,15 @@
+# ROS 2 workspace build artifacts
 ros2/build/
 ros2/install/
 ros2/log/
-__pycache__/
-*.pyc
+
+# Python caches
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# OS & Editor temporary files
 .DS_Store
+Thumbs.db
+*~
+*.swp
