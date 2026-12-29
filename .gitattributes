@@ -2,8 +2,8 @@
 *.ino linguist-language=C++ linguist-detectable=true
 *.scad linguist-detectable=true
 *.rviz linguist-language=YAML linguist-detectable=true
-ros2/src/octopus_arm_description/package.xml linguist-detectable=true
-ros2/src/octopus_arm_description/urdf/*.urdf linguist-generated=true
-stl/* linguist-detectable=false
-ros2/**/meshes/* linguist-detectable=false
-docs/* linguist-documentation=true
+package.xml linguist-detectable=true
+*.urdf linguist-generated=true
+*.stl linguist-detectable=false
+*.STL linguist-detectable=false
+*.cfg linguist-detectable=false
